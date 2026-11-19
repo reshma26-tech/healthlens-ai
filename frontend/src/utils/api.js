@@ -1,14 +1,19 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+const API_URL =
+  import.meta.env.VITE_API_URL ||
+  "https://healthlens-ai-1-59zd.onrender.com";
 
 async function request(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     throw new Error(`API error ${res.status}: ${text}`);
   }
+
   return res.json();
 }
 
@@ -32,5 +37,7 @@ export async function getDailyQuiz() {
 }
 
 export async function answerQuiz(optionId) {
-  return request(`/api/quiz/answer/${optionId}`, { method: "POST" });
+  return request(`/api/quiz/answer/${optionId}`, {
+    method: "POST",
+  });
 }
